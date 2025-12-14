@@ -18,13 +18,12 @@ class ParkingAdapter(
         val imgParking: ImageView = itemView.findViewById(R.id.imgParking)
         val txtParkingName: TextView = itemView.findViewById(R.id.txtParkingName)
         val txtPrice: TextView = itemView.findViewById(R.id.txtPrice)
-//        val txtAvailability: TextView = itemView.findViewById(R.id.txtAvailability) // <-- NEW: Added this
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ParkingViewHolder {
         // Inflate the item layout
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.activity_item_parking, parent, false)
+            .inflate(R.layout.parking_item, parent, false)
         return ParkingViewHolder(view)
     }
 
@@ -36,7 +35,6 @@ class ParkingAdapter(
         holder.txtParkingName.text = currentParking.name
         holder.txtPrice.text = currentParking.price
         holder.imgParking.setImageResource(currentParking.imageRes)
-//        holder.txtAvailability.text = currentParking.availability // <-- NEW: Set availability
         // Set click listener
         holder.itemView.setOnClickListener {
             onItemClick(currentParking)
